@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>hii</title>
+    </head>
+
+<body>
+    <h3 id="url">https://localhost:8080/</h3>
+    <form>
+        <label for="name">Name: </label><br>
+        <input type="text" id="name" name="name">
+        <br>
+        <label type="number" for="year">Year: </label><br>
+        <input id="year" name="year">
+        <br>
+        <button id="button">Submit</button>
+    </form>
+    <script>
+
+        // your code here
+        const btn = document.querySelector('#button')
+        const input_text = document.querySelector('#name')
+        const input_year = document.querySelector('#year')
+        const heading = document.querySelector('#url')
+        const baseUrl = heading.innerText
+
+        btn.addEventListener('click', (e) => {
+            e.preventDefault()
+            let text = input_text.value
+            let year = input_year.value
+            let newText = ""
+	        if(text && year){
+		        newText = `${baseUrl}?name=${encodeURIComponent(text)}&year=${year}`
+	        }
+            else if(text && !year){
+                newText = `${baseUrl}?name=${encodeURIComponent(text)}`
+            }
+            else if(!text && year){
+                newText = `${baseUrl}?year=${encodeURIComponent(year)}`
+            }
+            heading.innerText = newText
+        })
+    </script>
+</body>
+
+</html>

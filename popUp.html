@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fixed Nested Popups</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Top right button */
+    .top-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Popup container (row layout) */
+    .popup-container {
+      display: flex;
+      gap: 20px;
+      max-width: 90%;
+      overflow-x: auto;
+      padding: 20px;
+    }
+
+    /* Individual popup */
+    .popup {
+      min-width: 250px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      flex-shrink: 0; /* IMPORTANT */
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<button class="top-btn" id="openMain">Open Popup</button>
+
+<div class="overlay" id="overlay">
+  <div class="popup-container" id="popupContainer"></div>
+</div>
+
+<script>
+  const openMain = document.getElementById("openMain");
+  const overlay = document.getElementById("overlay");
+  const popupContainer = document.getElementById("popupContainer");
+
+  function createPopup(level) {
+    const popup = document.createElement("div");
+    popup.className = "popup";
+
+    popup.innerHTML = `
+      <h3>Popup Level ${level}</h3>
+      <p>This is popup number ${level}</p>
+      <button class="next-btn">Open Next</button>
+      <button class="close-btn">Close All</button>
+    `;
+
+    popup.querySelector(".next-btn").addEventListener("click", () => {
+      const nextPopup = createPopup(level + 1);
+      popupContainer.appendChild(nextPopup);
+
+      // Auto scroll to right when new popup added
+      popupContainer.scrollLeft = popupContainer.scrollWidth;
+    });
+
+    popup.querySelector(".close-btn").addEventListener("click", () => {
+      overlay.style.display = "none";
+      popupContainer.innerHTML = "";
+    });
+
+    return popup;
+  }
+
+  openMain.addEventListener("click", () => {
+    overlay.style.display = "flex";
+    popupContainer.innerHTML = "";
+    popupContainer.appendChild(createPopup(1));
+  });
+
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) {
+      overlay.style.display = "none";
+      popupContainer.innerHTML = "";
+    }
+  });
+</script>
+
+</body>
+</html>
